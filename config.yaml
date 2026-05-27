@@ -1,0 +1,63 @@
+# SARON / EURIBOR relative-value dashboard configuration.
+# Edit this file if the automatic column mapping is wrong.  The app never
+# overwrites source files.
+
+data:
+  directory: data
+  files:
+    saron: Saron_Data.csv
+    euribor: Euribor_Data.csv
+    chf: CHF_DATA.xlsx
+  meeting_images:
+    - Saron 3month fly meeting impact.png
+    - Saron 3month spread meeting impact.png
+    - Saron 6month fly meeting impact.png
+    - Saron 6month spread meeting impact.png
+
+alignment:
+  # Dashboard default. Sidebar can switch between inner, left, outer and forward_fill.
+  default_method: inner
+
+markets:
+  saron:
+    date_column: Timestamp
+    columns:
+      outrights: [FSR1, FSR2, FSR3, FSR4, FSR5, FSR6, FSR7, FSR8, FSR9, FSR10, FSR11, FSR12, FSR13, FSR14, FSR15]
+      spreads: [3MS_1, 3MS_2, 3MS_3, 3MS_4, 3MS_5, 3MS_6, 3MS_7, 3MS_8, 3MS_9, 3MS_10, 3MS_11, 3MS_12, 3MS_13, 3MS_14]
+      flies: [3MF_1, 3MF_2, 3MF_3, 3MF_4, 3MF_5, 3MF_6, 3MF_7, 3MF_8, 3MF_9, 3MF_10, 3MF_11, 3MF_12, 3MF_13]
+    # Spreads/flies in the uploaded file are price/rate points.  For STIR futures,
+    # 0.01 price point = 1 bp, so display bps = value * 100.
+    unit_overrides:
+      # Example manual override:
+      # 3MS_1: {input_unit: price_or_rate_points, display_unit: bps, multiplier_to_display: 100}
+    build_from_outrights:
+      enabled: true
+      spread_multiplier_to_bps: 100
+      fly_multiplier_to_bps: 100
+  euribor:
+    date_column: Timestamp
+    columns:
+      outrights: [ER1, ER2, ER3, ER4, ER5, ER6, ER7, ER8, ER9, ER10, ER11, ER12, ER13, ER14, ER15, ER16, ER17, ER18, ER19, ER20]
+      spreads: [3MS_1, 3MS_2, 3MS_3, 3MS_4, 3MS_5, 3MS_6, 3MS_7, 3MS_8, 3MS_9, 3MS_10, 3MS_11, 3MS_12, 3MS_13, 3MS_14, 3MS_15, 3MS_16, 3MS_17, 3MS_18, 3MS_19]
+      flies: [3MF_1, 3MF_2, 3MF_3, 3MF_4, 3MF_5, 3MF_6, 3MF_7, 3MF_8, 3MF_9, 3MF_10, 3MF_11, 3MF_12, 3MF_13, 3MF_14, 3MF_15, 3MF_16, 3MF_17, 3MF_18]
+    unit_overrides: {}
+    build_from_outrights:
+      enabled: true
+      spread_multiplier_to_bps: 100
+      fly_multiplier_to_bps: 100
+
+signals:
+  entry_z: 2.0
+  exit_z: 0.5
+  stop_z: 3.0
+  lead_lag_days: 10
+  max_holding_days: 30
+  transaction_cost_bps: 0.0
+
+score_weights:
+  residual_z_strength: 0.25
+  rolling_correlation: 0.20
+  beta_stability: 0.20
+  lead_lag_confirmation: 0.15
+  backtest_hit_ratio: 0.10
+  percentile_extremity: 0.10
